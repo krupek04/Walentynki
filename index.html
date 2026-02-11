@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Walentynka ❤️</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            background-color: #e60026;
+            font-family: Arial, sans-serif;
+            color: white;
+            overflow: hidden;
+        }
+
+        /* Spadające serduszka w tle */
+        .heart {
+            position: absolute;
+            font-size: 24px;
+            animation: fall 6s linear infinite;
+            opacity: 0.8;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(-10vh); }
+            100% { transform: translateY(110vh); opacity: 0; }
+        }
+
+        /* Główna treść */
+        .container {
+            position: absolute;
+            top: 40%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            z-index: 2;
+        }
+
+        h1 {
+            font-size: 48px;
+            margin-bottom: 40px;
+        }
+
+        .answers {
+            display: flex;
+            justify-content: space-between;
+            width: 300px;
+            margin: 0 auto;
+            font-size: 32px;
+            font-weight: bold;
+        }
+
+        .answers div {
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .answers div:hover {
+            transform: scale(1.2);
+        }
+
+        /* Duże serce */
+        .big-heart {
+            position: fixed;
+            top: 65%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 150px;
+            opacity: 0;
+            z-index: 3;
+            animation: pulse 1.2s infinite;
+            transition: opacity 0.8s ease;
+            pointer-events: none;
+        }
+
+        .big-heart.show {
+            opacity: 1;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); }
+            50% { transform: translate(-50%, -50%) scale(1.2); }
+        }
+
+        /* Overlay + popup */
+        .overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.4);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.8s ease;
+            z-index: 4;
+        }
+
+        .overlay.show {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .popup {
+            background: white;
+            color: #e60026;
+            padding: 30px 40px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 0 20px rgba(0,0,0,0.4);
+            transform: scale(0.8);
+            transition: transform 0.8s ease;
+        }
+
+        .overlay.show .popup {
+            transform: scale(1);
+        }
+
+        /* Konfetti z serc */
+        .confetti {
+            position: fixed;
+            top: -10px;
+            font-size: 20px;
+            animation: confettiFall 3s linear forwards;
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        @keyframes confettiFall {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(110vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Spadające serduszka w tle -->
+    <div class="heart" style="left:10%; animation-delay:0s;">❤️</div>
+    <div class="heart" style="left:25%; animation-delay:1s;">❤️</div>
+    <div class="heart" style="left:40%; animation-delay:2s;">❤️</div>
+    <div class="heart" style="left:55%; animation-delay:0.5s;">❤️</div>
+    <div class="heart" style="left:70%; animation-delay:1.5s;">❤️</div>
+    <div class="heart" style="left:85%; animation-delay:2.5s;">❤️</div>
+
+    <!-- Główna treść -->
+    <div class="container">
+        <h1>Czy zostaniesz moją walentynką? 💕</h1>
+        <div class="answers">
+            <div onclick="answer()">TAK</div>
+            <div onclick="answer()">TAK</div>
+        </div>
+    </div>
+
+    <!-- Duże serce -->
+    <div id="bigHeart" class="big-heart">❤️</div>
+
+    <!-- Overlay + popup -->
+    <div id="overlay" class="overlay" onclick="closePopup()">
+        <div class="popup">
+            <h2>Wiedziałem, że się zgodzisz! 💖</h2>
+            <p>Będziesz moją walentynką 😘</p>
+        </div>
+    </div>
+
+    <script>
+        function answer() {
+            document.getElementById("overlay").classList.add("show");
+            document.getElementById("bigHeart").classList.add("show");
+            createConfetti();
+        }
+
+        function closePopup() {
+            document.getElementById("overlay").classList.remove("show");
+            document.getElementById("bigHeart").classList.remove("show");
+        }
+
+        function createConfetti() {
+            for (let i = 0; i < 30; i++) {
+                const confetti = document.createElement("div");
+                confetti.classList.add("confetti");
+                confetti.innerText = "❤️";
+                confetti.style.left = Math.random() * 100 + "vw";
+                confetti.style.animationDelay = Math.random() + "s";
+                document.body.appendChild(confetti);
+
+                setTimeout(() => {
+                    confetti.remove();
+                }, 3000);
+            }
+        }
+    </script>
+
+</body>
+</html>
